@@ -1,9 +1,8 @@
-// This is a basic Flutter widget test.
+// Widget test untuk aplikasi profil soal2.
 //
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// Test lama adalah template counter dari Flutter.
+// Aplikasi ini mulai dari halaman login, bukan counter.
+// Test di bawah memeriksa halaman login dan validasi form login.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,20 +10,65 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:soal2_profil_app/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('aplikasi mulai dari halaman login',
+      (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Login Aplikasi'), findsOneWidget);
+    expect(find.text('Selamat Datang'), findsOneWidget);
+    expect(find.text('NIM / Email'), findsOneWidget);
+    expect(find.text('Password'), findsOneWidget);
+    expect(find.text('Masuk'), findsOneWidget);
+    expect(find.byType(TextFormField), findsNWidgets(2));
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('form kosong menampilkan pesan validasi',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
+
+    await tester.ensureVisible(find.text('Masuk'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Masuk'));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('NIM atau Email wajib diisi'), findsOneWidget);
+    expect(find.text('Password wajib diisi'), findsOneWidget);
+    expect(find.text('Login Aplikasi'), findsOneWidget);
+  });
+
+  testWidgets('password pendek ditolak', (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
+
+    await tester.enterText(find.byType(TextFormField).at(0), '1124160129');
+    await tester.enterText(find.byType(TextFormField).at(1), '12345');
+
+    await tester.ensureVisible(find.text('Masuk'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Masuk'));
+    await tester.pump();
+
+    expect(find.text('Password minimal 6 karakter'), findsOneWidget);
+    expect(find.text('Login Aplikasi'), findsOneWidget);
+  });
+
+  testWidgets('login valid membuka halaman profil',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
+
+    await tester.enterText(find.byType(TextFormField).at(0), '1124160129');
+    await tester.enterText(find.byType(TextFormField).at(1), '123456');
+
+    await tester.ensureVisible(find.text('Masuk'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Masuk'));
+    await tester.pump();
+
+    // Login simulasi menunggu 1 detik sebelum pindah halaman.
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 400));
+
+    expect(find.text('Profil Mahasiswa'), findsOneWidget);
+    expect(find.text('Edit Profil'), findsOneWidget);
   });
 }
