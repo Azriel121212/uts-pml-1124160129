@@ -7,19 +7,13 @@
 - **Program Studi:** S1 Teknik Informatika (Software Engineering)
 - **Perguruan Tinggi:** Institut Teknologi dan Bisnis Bina Sarana Global (Global Institute)
 
----
-
 ## Link Penting (Video YouTube & Release APK)
 - **Video Presentasi YouTube:** [Tonton Video Presentasi UTS - Chaerul Azriel Ardiansyah](https://youtu.be/Qu5VoK3iiQw) *
 - **Download APK (v1.0.0):** [Unduh app-release.apk di GitHub Releases](https://github.com/Azriel121212/uts-pml-1124160129/releases/tag/v1.0.0)
 
----
-
 ## Struktur Repositori
 1. **soal1_live_coding/**: Proyek Live Coding pembuatan kartu profil mahasiswa 1 halaman (Stateless Widget).
 2. **soal2_profil_app/**: Proyek aplikasi profil mahasiswa multi-halaman (StatefulWidget, Form Validation, Navigation & Routes, Dynamic Theme).
-
----
 
 ## Daftar Fitur Utama (soal2_profil_app)
 1. **Halaman Login (LoginPage)**:
@@ -41,8 +35,6 @@
 6. **Identitas Aplikasi Android**:
    - Label aplikasi Android telah dikonfigurasi menjadi **"Profil Azriel"** pada AndroidManifest.xml.
 
----
-
 ## Screenshot Aplikasi (soal2_profil_app)
 
 | Halaman Login | Halaman Profil Utama |
@@ -52,8 +44,6 @@
 | Halaman Edit Profil | Halaman Tentang Saya |
 | :---: | :---: |
 | ![Edit Profil](soal2_profil_app/screenshots/edit_profile.png) | ![Tentang Saya](soal2_profil_app/screenshots/about.png) |
-
----
 
 ## Cara Menjalankan Proyek
 1. Clone repositori ini:
